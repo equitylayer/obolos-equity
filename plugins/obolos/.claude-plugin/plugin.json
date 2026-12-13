@@ -1,7 +1,7 @@
 {
   "name": "obolos",
   "description": "Incorporate a Delaware company and run it on obolos: cap table, share issuance, SAFEs, fundraising rounds and data rooms. The connector answers about your companies, holdings, rounds, data rooms and messages; the skill drives the obolos CLI and @obolos/sdk to issue shares and run rounds.",
-  "version": "1.12.3",
+  "version": "1.12.4",
   "author": {
     "name": "Obolos Group Incorporated",
     "url": "https://obolos.io"
