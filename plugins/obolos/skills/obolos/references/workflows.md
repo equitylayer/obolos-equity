@@ -341,8 +341,8 @@ state and evidence; never automatically roll back or regenerate inputs.
 
 ## SPV distribution (calculator)
 
-`spv waterfall` allocates exit proceeds through a vehicle's frozen terms and reports the split; it
-moves nothing. Give it the vehicle's round (`--round`) and the exits in order, each with its approved
+`spv waterfall` allocates exit proceeds through an SPV's frozen terms and reports the split; it
+moves nothing. Give it the SPV's round (`--round`) and the exits in order, each with its approved
 reserves. It reads from the chain every investor's net capital, the carry and the platform's share
 fixed when the round opened (`fundraise create --carry 20% --platform-share 20%`), and each spot's
 source, fixed when it was committed (`fundraise reserve --source platform`, the fund lead's when
