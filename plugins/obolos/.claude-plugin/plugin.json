@@ -6,10 +6,13 @@
     "name": "Obolos Group Incorporated",
     "url": "https://obolos.io"
   },
-  "homepage": "https://github.com/equitylayer/obolos-equity",
+  "homepage": "https://obolos.io",
   "repository": "https://github.com/equitylayer/obolos-equity",
   "license": "SEE LICENSE IN LICENSE",
+  "documentationUrl": "https://app.obolos.io/help/connect-an-assistant",
+  "supportUrl": "https://obolos.io/contact",
   "privacyPolicyUrl": "https://obolos.io/privacy",
+  "termsOfServiceUrl": "https://obolos.io/terms",
   "keywords": [
     "obolos",
     "equity",
