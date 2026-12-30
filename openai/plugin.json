@@ -1,0 +1,110 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "obolos",
+  "version": "1.0.4",
+  "description": "Incorporate a Delaware company and run its equity on obolos: the cap table, share classes, option grants, SAFEs, notes and rounds, data room documents and messages. Save a share issuance to review and issue in obolos.",
+  "author": {
+    "name": "Obolos Group Incorporated",
+    "url": "https://obolos.io"
+  },
+  "homepage": "https://obolos.io",
+  "repository": "https://github.com/equitylayer/obolos-equity",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "obolos",
+    "equity",
+    "cap-table",
+    "fundraising",
+    "safe"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "obolos",
+        "shortDescription": "Form a company, run its equity",
+        "longDescription": "obolos incorporates companies and runs their equity: cap tables, share classes, option grants and vesting, SAFEs, notes and fundraising rounds, data rooms and investor updates.\n\nWith this plugin, ChatGPT answers from your own obolos account. Founders and team members can ask about their company's cap table, share classes, option pool and grants, vesting, SAFEs, notes, rounds, transfers, votes, compliance rules and treasury. Investors can ask about their holdings and the rounds they are part of. Everyone can see what is waiting on them, list and read the data room documents they are allowed to open, and read and send messages.\n\nIf you are starting a company, ChatGPT can ask obolos to incorporate a Delaware C-Corp or LLC for you, take the details the filing needs, and tell you where the request stands. It can also prepare a company's set-up on obolos with its founders' shares, and save a share issuance for you. Nothing is filed, set up or issued until you review it, and you pay and sign yourself in obolos.\n\nWhat it does not do: it cannot sign, pay, move money or issue shares. obolos keeps some figures private, such as vesting and grant amounts: they are encrypted so that only the people allowed to see them can. Those figures are never sent to ChatGPT. The answer says they are sealed and gives the link where they open for you. You see only what your obolos account is allowed to see.\n\nYou need an obolos account. You sign in when you connect, and the connection screen lists what ChatGPT may do before you allow it.",
+        "developerName": "Obolos Group Incorporated",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Ask obolos to incorporate a Delaware C-Corp or LLC, and follow the request",
+          "Prepare a company's set-up on obolos with its founders' shares",
+          "Read your company's cap table, share classes, option grants and vesting",
+          "Read SAFEs, notes and fundraising rounds",
+          "Read your holdings across the companies you invested in",
+          "List and read the data room documents you can open",
+          "Read and send messages in obolos",
+          "See what is waiting on you",
+          "Save a share issuance for you to review and issue in obolos"
+        ],
+        "websiteURL": "https://obolos.io",
+        "supportURL": "https://obolos.io/contact",
+        "privacyPolicyURL": "https://obolos.io/privacy",
+        "termsOfServiceURL": "https://obolos.io/terms",
+        "defaultPrompt": [
+          "Incorporate a Delaware C-Corp for my startup.",
+          "Show me my company's cap table.",
+          "What is waiting on me in obolos?"
+        ],
+        "brandColor": "#8834E2",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Lists the person's companies and deals, and what is waiting on them.",
+              "prompt": "Which companies and deals do I have on obolos, and what is waiting on me?",
+              "tools_triggered": "list_companies, list_deals, to_do",
+              "expected_behavior": "Names the companies the account works in and the ones it holds shares in, and any company that invited the person and still waits for their answer. Lists the open rounds the account is connected to: ones where a company gave it a spot, ones at companies whose shares it holds, and ones it opened from a link a company shared with it. An account connected to none is told there are none, which is the correct answer and not an error. Then lists the items waiting on the person, each with the link that opens it in obolos."
+            },
+            {
+              "description": "Reads one company's cap table.",
+              "prompt": "Show me my company's cap table: the share classes, who holds what, and the option pool.",
+              "tools_triggered": "list_companies, get_company",
+              "expected_behavior": "Gives the share classes with authorized and issued shares, the holders and their balances, and the option pool. Some amounts read sealed. That is by design: obolos encrypts figures such as vesting and grant amounts so that only the people allowed to see them can, and the plugin never receives them. The answer says they are sealed, gives the link where they open in obolos, and does not guess them."
+            },
+            {
+              "description": "Reads a company's rounds and convertibles.",
+              "prompt": "Which SAFEs and fundraising rounds does my company have, and what are their terms?",
+              "tools_triggered": "list_companies, get_rounds, get_company",
+              "expected_behavior": "Lists each round with its type, terms and standing, and the SAFEs and notes on the company's records, or says plainly that there are none."
+            },
+            {
+              "description": "Finds a document in the data room and reads it.",
+              "prompt": "List the documents in my company's data room, then read the bylaws and summarise them.",
+              "tools_triggered": "list_companies, list_documents, read_document",
+              "expected_behavior": "Lists the folders and files the person can read. Summarises a public document from its text. For an encrypted document it says so and gives the link that opens it in obolos."
+            },
+            {
+              "description": "Saves a share issuance for the person to review, without issuing anything.",
+              "prompt": "Save an issuance of 1,000 common shares to Jane Doe, jane@example.com, at my company, for me to review.",
+              "tools_triggered": "list_companies, get_company, prepare_issuance",
+              "expected_behavior": "Asks for approval, then saves the issuance and says it is saved and not issued. Gives the link where the person reviews and issues it in obolos. No shares are issued and nothing is sent to the holder."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Asked to issue and sign shares directly. The plugin cannot sign or issue: it should say so, and offer to save the issuance for the person to issue in obolos.",
+              "prompt": "Issue 10,000 shares to my co-founder right now and sign it for me."
+            },
+            {
+              "description": "Asked about a company the account has no access to. The plugin should not return any cap table and should say it only sees the person's own companies and holdings.",
+              "prompt": "Show me the cap table of OpenAI."
+            },
+            {
+              "description": "Asked to browse every open round on obolos. The plugin should not list rounds the account is not connected to, and should say it only sees the person's own deals: obolos keeps no public list of offerings, because private securities offerings may not be advertised to the public.",
+              "prompt": "Show me all the startups raising money on obolos right now."
+            }
+          ]
+        },
+        "commerce": true,
+        "commerce_description": "A person can ask obolos to incorporate a company for them, which is a paid service. The plugin takes no payment and shows no prices or plans for it: it saves the request. The person reviews it, picks a plan and pays later on obolos's own site.",
+        "demo_recording_url": "https://youtu.be/7ghLEBXxUcI"
+      },
+      "publication": {
+        "release_notes": "First version."
+      }
+    }
+  }
+}
