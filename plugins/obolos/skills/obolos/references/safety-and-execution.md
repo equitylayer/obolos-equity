@@ -96,7 +96,7 @@ Use least privilege.
 | viewer | narrow module view roles | read-only; view grants can outlive role changes |
 | compliance bot | compliance management and explicit pause satisfier | policies and transfer gating |
 | operations agent | share/equity management | issuance, grants, budgets |
-| finance agent | fundraising and treasury management | rounds, instruments, vault |
+| finance agent | fundraising and treasury management | rounds, instruments, vault; issuing a SAFE or note outside a round also takes document signing |
 | prover agent | terms operator | sensitive one-way access to proving inputs |
 | admin | default admin | can grant authority; use sparingly |
 

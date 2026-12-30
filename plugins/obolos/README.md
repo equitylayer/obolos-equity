@@ -12,8 +12,8 @@ The plugin has two parts:
 Signing in:
 
 1. Claude opens obolos in your browser.
-2. You sign in and approve what Claude may do: read, form companies, messages, and save issuances.
-3. obolos gives Claude a key for this connection alone. You can end it at any time in obolos, under Passport › Assistants.
+2. You sign in and approve what Claude may do: read, form companies, messages, save issuances, send documents, and run a firm's forms, people and reminders if you work at one.
+3. obolos gives Claude a key for this connection alone. You can end it at any time in obolos, under your name › Assistants.
 
 ## Installation
 
@@ -34,6 +34,8 @@ The skill installs the obolos CLI the first time it needs it: `npm install -g ob
 - "Summarise the files in Acme's Seed data room."
 - "Reply to Acme's last message: I will sign tomorrow."
 - "Save a grant of 25,000 options for Grace Hopper at Acme, with employee vesting."
+- "What deadlines does Acme have this quarter?"
+- "Which of our firm's clients have a round closing soon?"
 
 ## Skills
 
@@ -57,6 +59,7 @@ The skill installs the obolos CLI the first time it needs it: `npm install -g ob
 | `get_transfers` | A company's transfer rules, and the transfer notices nobody has answered | read | No |
 | `get_treasury` | A company's treasury: its balance, what is free and what is set aside | read | No |
 | `get_compliance` | The compliance rules in force at a company | read | No |
+| `get_calendar` | The legal duties and deadlines of a company, or yours and those of every company you can view | read | No |
 | `prepare_issuance` | Saves shares, a grant, a warrant, a SAFE or a note for you to issue in obolos | save issuances | Adds a saved issuance |
 | `get_portfolio` | Your holdings, convertibles, grants and vesting | read | No |
 | `list_deals` | The rounds that are your deals | read | No |
@@ -64,6 +67,7 @@ The skill installs the obolos CLI the first time it needs it: `npm install -g ob
 | `list_documents` | The files of a data room you can read | read | No |
 | `read_document` | One data room file | read | No |
 | `get_read_page` | More rows of a list an answer cut short | read | No |
+| `hold_files` | Sends documents you attached in the chat to obolos, where they wait for you to check and add them; works in apps that can send files | documents | Adds waiting documents |
 | `list_threads` | Your conversations | messages | No |
 | `read_thread` | One conversation | messages | No |
 | `send_message` | Sends a message for you | messages | Adds a message |
@@ -74,8 +78,36 @@ The skill installs the obolos CLI the first time it needs it: `npm install -g ob
 | `withdraw_formation` | Withdraws a request the filer does not have yet | form companies | Closes the request |
 | `prepare_company_setup` | Prepares a company for obolos with its founders' shares | form companies | Replaces the prepared set-up |
 | `company_setup_status` | How a company set-up stands | form companies | No |
+| `vehicle_options` | What an SPV on obolos includes, with prices | form companies | No |
+| `prepare_vehicle` | Saves an SPV for you to review and pay in obolos | form companies | Adds or replaces a saved SPV |
+| `vehicle_status` | How your SPVs stand | form companies | No |
+| `check_agent` | obolos's public check on an agent: whom it acts for | any | No |
 
-The connector never signs, pays or issues shares. What it adds are messages, formation requests, prepared set-ups and saved issuances, each for you to look over: you sign, pay and issue in obolos, at the links it gives, or through the skill.
+For someone at a firm on obolos, such as a law firm:
+
+| Tool | What it does | Permission | Changes anything |
+| --- | --- | --- | --- |
+| `list_firm_clients` | The client companies you work with | read | No |
+| `firm_desk` | The dates and open items across your clients | read | No |
+| `firm_calendar` | The legal duties and deadlines across your clients | read | No |
+| `list_firm_closings` | The open rounds at your clients, with who has signed and paid | read | No |
+| `get_firm_closing` | One round's closing checklist | read | No |
+| `list_firm_templates` | The firm's own forms and their versions | read | No |
+| `read_firm_template` | The text of one of the firm's forms | read | No |
+| `read_obolos_form` | obolos's own text of a form, to compare | read | No |
+| `list_firm_members` | The firm's people, their roles and the clients they are kept off | read | No |
+| `firm_history` | Who did what in the firm, for a partner | read | No |
+| `save_firm_template` | Saves the next version of one of the firm's forms, for a partner | firm | Adds a version; a new form is in use at once |
+| `set_firm_template_in_use` | Puts a form of the firm's in use or takes it out, for a partner | firm | Changes the form your clients draft on |
+| `remind_firm_client` | Reminds a client of a duty that is due | firm | Sends an email and a notice |
+| `remind_round_investor` | Reminds an investor to sign or pay | firm | Sends an email and a notice |
+| `invite_firm_member` | Invites a person to the firm, for a partner | firm | Sends an email invitation |
+| `set_firm_member_role` | Changes a person's role in the firm, for a partner | firm | Changes the role |
+| `set_firm_screen` | Keeps a person off a client, or lets them back on, for a partner | firm | Changes who sees the client |
+
+The connector never signs, pays or issues shares. What it prepares waits for you in obolos: set-ups, SPVs, saved issuances and documents. You sign, pay and issue there, at the links it gives, or through the skill.
+
+Some tools act at once. `send_message` sends your message, `request_formation` sends obolos your request, `submit_formation_details` gives it the details to file, and `withdraw_formation` closes one. The firm tools that save, invite, remind or change something do so as soon as they run, and Claude is told to run them only after you say yes.
 
 ## Encrypted amounts
 

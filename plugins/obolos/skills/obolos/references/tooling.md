@@ -20,7 +20,7 @@ ABI layer; the agent enters through the CLI.
 | Domain | Commands |
 | --- | --- |
 | Setup | `doctor`, `skills install|list` |
-| Account | `login`, `logout [agent]`, `agents`, `agents use <agent>`, `agents check <address>`, `email verify`, `email confirm` |
+| Account | `login`, `logout [agent]`, `agents`, `agents use <agent>`, `agents check <address>`, `stamp [text] [--url <url>]`, `stamp check <stamp> [text] [--url <url>]`, `email verify`, `email confirm` |
 | Company | `company show`, `company roles`, `company incorporate`, `company details [set]`, `company formation [id] [--pay] [--filing <json>]`, `company modules`, `company module activate <name>`, `company upgrades`, `company upgrade schedule|cancel|execute`, `company set metadata|ticker`, `company role grant|revoke|renounce`, `companies`, `use`, `whoami` |
 | Identity | `identity status` |
 | Shares | `shares issue`, `shares authorize`, `shares captable`, `shares claim`, `shares cancel`, `shares freeze|unfreeze`, `shares parked list|cancel`, `shares snapshot take|list`, `shares class create`, `shares escrow fund` |
@@ -32,6 +32,7 @@ ABI layer; the agent enters through the CLI.
 | Compliance | `compliance presets`, `compliance policy create [--preset 506b|usOnlyPrivate|3c7Private|regS|noUs|506c|usOnly|3c7] [--class]`, `compliance rule attach|detach`, `compliance set …`, `compliance pause|unpause|show|check` |
 | Transfers | `transfer request|approve|decline|revoke|send|show`, `rofr set|show` |
 | Voting | `vote room|create|extend|cancel|list|show|access|cast|withdraw|proxy|certify|abort` |
+| Board | `board create|vote|record|cancel|access|list|show`: `vote` and `show --reveal` are the person's own, never an agent's. `<resolution>` is the id, which `list` shows beside the number the app uses: No. 3 is id 2 |
 | Distributions | `distribution dividend|waterfall|record|pay|top-up|claim|claim-pending|close|cancel|show`, `spv waterfall` |
 | Documents | `docs room create`, `docs folder create`, `docs upload|replace|share|grant|revoke|read|sign|list|show` |
 | Treasury | `treasury show|deposit|withdraw|pause|unpause`, `credits show|topup|quote` |

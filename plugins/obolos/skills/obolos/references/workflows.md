@@ -69,20 +69,18 @@ them as a menu.
    Exactly one person signs for the EIN (`responsible`). A corporation names one president, secretary
    and treasurer and at least one director, and authorizes at most 2,147,483,647 shares; an LLC gives
    each member's `ownership` instead, adding up to 100. `countryCode` is numeric (840 is the US); a
-   `businessAddress` in the same shape puts the company's own address on the record. Where obolos has no
-   filer for the entity, the CLI asks instead for each member (`--member "Name|email|ownership"`,
-   together 100%) and the principal address, and refuses the answers; where it has one, it refuses the
-   members. With the six answers the founder is filed under the account's verified email; with every
-   detail, each person under the email given. The account's email is also the contact unless they name another
-   (`--contact-email`). Ask which plan the company starts on (`--plan free`, `monthly` or
+   `businessAddress` in the same shape puts the company's own address on the record. obolos forms only a
+   Delaware C-Corp or LLC and refuses any other entity. With the six answers the founder is filed
+   under the account's verified email; with every detail, each person under the email given. The
+   account's email is also the contact unless they name another (`--contact-email`). Ask which plan the company starts on (`--plan free`, `monthly` or
    `yearly`), reading out the price of each from the CLI's question: Plus by the month takes its
    first month with the formation, Plus by the year includes the formation, and a paid period of
    Plus starts once the company is set up. Last, ask whether to set the company up on obolos now or
    once it is formed (`--deploy now` or `--deploy later`).
    The run stops with `invalid_input`, before anything is sent, on an answer flag that differs from
-   the same answer in `--filing`, on `--state`, `--file-number` or `--details` with `--form`, and with
+   the same answer in `--filing`, on `--state`, `--file-number`, `--address` or `--details` with `--form`, and with
    `--deploy later` on any setup flag (`--ticker`, `--founder`, `--preload`, `--modules`, `--class`,
-   `--authorized`, `--traits`, `--par-value`, `--liquidation-preference`, `--voting-weight`,
+   `--authorized`, `--kind`, `--traits`, `--par-value`, `--liquidation-preference`, `--voting-weight`,
    `--payment-token`, `--metadata`, `--symbol`): pass those once the company is set up. The shares to
    file go in `--filing`, with every detail.
 6. **Review, then send.** Restate the request in the user's words from the flags you passed (name,
@@ -91,7 +89,7 @@ them as a menu.
    before `obolos send`, formation requests included. The founder's legal name and home address are
    saved to their obolos account when it has none.
    **Say the price first.** The review states it ("Forming it costs $469, Delaware's $109 filing fee
-   included", the Plus price, or included in a yearly Plus plan) with what it buys: the filing, an
+   included", the Plus price, or included in the first year of Plus) with what it buys: the filing, an
    EIN and a registered agent for the first year. Nothing is charged by the request itself.
    A formation request is an obolos API request, not a transaction, but it starts real work; with
    `--deploy later` it is the whole run and the wallet sends nothing. If `obolos send` stops with
@@ -116,7 +114,9 @@ them as a menu.
    it as `details refused`, and `obolos company formation <id>` shows why under `filingProblem`;
    nothing is refunded. Tell the user what it says, ask for the corrected answers, restate them and
    get a yes, then send them with `obolos company formation <id> --filing '<json>' --yes`: the same
-   answers or every detail as above, checked the same way, and filed at once. **A request on hold**
+   answers or every detail as above, checked the same way, and filed at once. A refused email takes
+   every detail, with the new `email` under `people`: the short answers always file under the
+   account's. **A request on hold**
    (`held` is true, listed as `on hold`) waits on obolos, not the user: the filer stopped the filing,
    or refused it for a reason obolos settles with the filer. A run that meets one ends complete and
    prints `On hold.` with its text; don't `obolos resume` it. Tell them what `filingProblem` says:
@@ -227,7 +227,10 @@ settles: nobody withdraws it, cleanup and transfers wait, and either side can fi
 `grant settle-exercise`. A holder who can't hold the shares then, refused by the class's rules or
 frozen, has them parked to claim with `shares claim`.
 
-**RSUs and phantom units.** The holder's `grant exercise` settles them itself.
+**RSUs and phantom units.** The holder's `grant exercise` settles them itself. From release
+1.4.1 a phantom exercise left unsettled lapses its settlement window after it was requested, at the
+`settleBy` that `grant exercises` lists: the holder withdraws it, or the company clears it with
+`grant decline-exercise`, and the holder requests again at the valuation of that day.
 
 **Net exercise.** When the company allows it, `grant exercise --net` only files the request. The
 company's `grant count-exercise` (`grants.exercise.count@1`) reads the valuation the request was filed
@@ -281,7 +284,8 @@ stages; counterparty-signed reservations and encrypted investor inputs are not m
   the company countersigns it or the investor withdraws it with `reservation cancel`.
 - **Payment.** Once both parties have signed, the investor pays by bank transfer or by sending the
   payment token to the company's vault, and the company runs `record`, naming the shares on a priced
-  round.
+  round. On a SAFE or note round `record` also issues the investor's SAFE or note, and the round stays
+  open for the others. At a company on a contracts release before 1.4.0, they issue at finalize.
 - **The check behind `record`.** Unless the deal's check already holds a yes (countersign asks for it
   when a fundraise manager signs), `record` first asks the network whether the sealed amount fits the
   hard cap beside what other checked deals hold; for an offer, the round's minimum and the person's
